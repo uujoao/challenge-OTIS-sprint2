@@ -1,0 +1,13 @@
+# Dependências e builds
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Banco de dados local e segredos
+backend/data/
+*.db
+.env
+.env.local

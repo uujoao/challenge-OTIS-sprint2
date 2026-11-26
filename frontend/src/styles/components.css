@@ -1,0 +1,125 @@
+/* Botões */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 8px 14px; border: 1px solid transparent; border-radius: 8px;
+  font-weight: 600; font-size: 0.9rem; cursor: pointer;
+}
+.button:disabled { opacity: 0.55; cursor: wait; }
+.button-primary { background: var(--navy-800); color: var(--white); }
+.button-primary:hover { background: var(--navy-600); }
+.button-danger { background: var(--critical); color: var(--white); }
+.button-success { background: var(--success); color: var(--white); }
+.button-ghost { background: var(--white); border-color: var(--gray-200); }
+.button-ghost:hover { background: var(--gray-50); }
+.icon-button { display: grid; place-items: center; padding: 6px; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.link { padding: 0; border: 0; background: none; color: var(--navy-600); font-weight: 700; cursor: pointer; }
+
+/* Etiquetas */
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.badge {
+  display: inline-block; padding: 2px 10px; border: 1px solid transparent; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+}
+.badge-outline { border-color: var(--gray-200); background: var(--white); color: var(--gray-700); }
+.priority-critica { background: var(--critical); color: var(--white); }
+.priority-alta { background: var(--high-bg); color: var(--high); }
+.priority-media { background: var(--medium-bg); color: var(--medium); }
+.priority-baixa { background: var(--low-bg); color: var(--low); }
+.status-aberta { border-color: #9db8dc; color: var(--navy-600); }
+.status-em-despacho { border-color: #c4b0e8; color: #5b3fa0; }
+.status-em-atendimento { border-color: #e8c27a; color: var(--medium); }
+.status-concluida { border-color: #9fd3b7; color: var(--success); }
+.sla { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.sla-ok { color: var(--gray-700); }
+.sla-warning { color: var(--high); }
+.sla-late { color: var(--critical); }
+.sla-done { color: var(--success); }
+
+/* Barra lateral colorida conforme a prioridade */
+.edge-critica { --edge: var(--critical); }
+.edge-alta { --edge: #e8720c; }
+.edge-media { --edge: #d4a106; }
+.edge-baixa { --edge: #7d94ab; }
+
+/* Painéis e avisos */
+.panel { padding: 18px; border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+.panel-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.panel-header p { font-size: 0.82rem; color: var(--gray-500); }
+.state { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 36px 16px; text-align: center; color: var(--gray-500); }
+.spin { animation: spin 1s linear infinite; }
+.notice { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid; border-radius: var(--radius); font-size: 0.9rem; }
+.notice span { flex: 1; }
+.notice svg { flex-shrink: 0; }
+.notice-error, .notice-critical { border-color: #f1a7ad; background: var(--critical-bg); color: #8c0d17; }
+.notice-success { border-color: #9fd3b7; background: var(--success-bg); color: #0d5132; }
+.notice-info { border-color: #b4c9e6; background: var(--navy-100); color: var(--navy-800); }
+.critical-alert {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+  border-radius: var(--radius); background: var(--critical); color: var(--white);
+}
+.critical-alert strong, .critical-alert span { display: block; }
+.critical-alert svg { flex-shrink: 0; animation: blink 1.4s ease-in-out infinite; }
+
+/* Janela modal */
+.modal {
+  width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0;
+  border: 0; border-radius: 14px; color: var(--text); box-shadow: 0 24px 60px rgb(8 26 51 / 35%);
+}
+.modal::backdrop { background: rgb(8 26 51 / 60%); }
+.modal-header {
+  position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 20px; background: var(--navy-900); color: var(--white);
+}
+.modal-header h2 { color: var(--white); }
+.modal-body { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+
+/* Formulários */
+input, select, textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid #c3ccd8; border-radius: 8px; background: var(--white);
+}
+textarea { resize: vertical; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field > span, .choices legend { font-size: 0.82rem; font-weight: 600; color: var(--gray-700); }
+.field-wide { grid-column: 1 / -1; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.choices { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
+.choices legend { margin-bottom: 8px; }
+.choice { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: 8px; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--navy-600); background: var(--navy-100); }
+.choice input { width: auto; }
+.choice span { flex: 1; }
+.choice strong, .choice small { display: block; }
+.choice em { font-size: 0.75rem; font-style: normal; font-weight: 700; color: var(--success); }
+
+/* Tabelas */
+.table-wrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.table th { padding: 8px 12px; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); }
+.table td { padding: 11px 12px; border-top: 1px solid var(--gray-200); vertical-align: middle; }
+.table td small { display: block; }
+.table tbody tr:hover { background: var(--gray-50); }
+.table:not(.table-static) tbody tr { cursor: pointer; }
+.table:not(.table-static) td:first-child { border-left: 4px solid var(--edge); }
+
+@media (max-width: 1100px) {
+  /* Em telas menores cada linha da tabela vira um cartão */
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; }
+  .table tr { margin-bottom: 12px; border: 1px solid var(--gray-200); border-left: 4px solid var(--edge, var(--navy-600)); border-radius: 8px; }
+  .table td { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 2px 10px; border: 0; padding: 6px 12px; }
+  .table:not(.table-static) td:first-child { border-left: 0; }
+  .table td::before { content: attr(data-label); grid-row: span 2; font-size: 0.75rem; color: var(--gray-500); }
+  .table td > * { grid-column: 2; justify-self: start; text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .notice { flex-wrap: wrap; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
